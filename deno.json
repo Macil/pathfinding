@@ -1,7 +1,7 @@
 {
   "name": "@macil/pathfinding",
   "version": "1.2.0",
-  "license": "(MIT OR Apache-2.0)",
+  "license": "MIT",
   "exports": {
     "./directed/a_star": "./directed/a_star.ts",
     "./directed/cost_options": "./directed/cost_options.ts",
