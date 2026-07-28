@@ -67,6 +67,7 @@ export interface AStarOptions<Node, Cost = number, Key = unknown> {
  * # Example
  *
  * ```ts
+ * import { aStar } from "@macil/pathfinding/directed/a_star";
  * import { assertEquals } from "@std/assert";
  *
  * type Pos = [number, number];

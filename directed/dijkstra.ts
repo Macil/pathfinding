@@ -61,6 +61,7 @@ export interface DijkstraOptions<Node, Cost = number, Key = unknown> {
  * # Example
  *
  * ```ts
+ * import { dijkstra } from "@macil/pathfinding/directed/dijkstra";
  * import { assertEquals } from "@std/assert";
  *
  * type Pos = [number, number];
@@ -124,6 +125,9 @@ export interface DijkstraEncounteredNodeEntry<Node, Cost, Key> {
  * after it with a cost of 10 at every step.
  *
  * ```ts
+ * import { dijkstraAll } from "@macil/pathfinding/directed/dijkstra";
+ * import { assertEquals } from "@std/assert";
+ *
  * const encounteredNodes = dijkstraAll({
  *   start: 1,
  *   successors: (n) => n <= 4 ? [[n * 2, 10], [n * 2 + 1, 10]] : [],

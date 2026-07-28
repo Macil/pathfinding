@@ -22,6 +22,12 @@ lazily initialized which allows for procedural and infinite graphs to be used.
 - [connected components](https://en.wikipedia.org/wiki/Connected_component_(graph_theory)):
   find disjoint connected sets of vertices.
 
+## Usage and Documentation
+
+The
+[documentation for this package](https://jsr.io/@macil/pathfinding/doc/all_symbols)
+is available on JSR.
+
 ## Related Projects
 
 This project was ported from the Rust
