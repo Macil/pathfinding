@@ -19,20 +19,20 @@ export interface DijkstraOptions<Node, Cost = number, Key = unknown> {
   success: (node: Node) => boolean;
   /**
    * A function that returns a unique key for a node. Equal nodes must return
-   * keys that are equal. If the nodes are primitive values, are represented by
-   * persistent unique objects, or are never encountered more than once, then
-   * the identity function (`x => x`) can be used here. Otherwise, a custom
+   * keys that are equal.
+   *
+   * This option defaults to the identity function (`x => x`), which is suitable
+   * if the nodes are primitive values, are represented by persistent unique
+   * objects, or are never encountered more than once. Otherwise, a custom
    * function that converts the node to a string is recommended.
    * (`JSON.stringify` can be used for this.)
    *
-   * In the future, if the Javascript [Record and
-   * Tuple](https://tc39.es/proposal-record-tuple/tutorial/) proposal or the
-   * [Composites](https://github.com/tc39/proposal-composites) proposal is
-   * implemented, then this option may be changed to be optional with a default
-   * value set to the identity function, in order to make Record and Tuple nodes
-   * work as simply as possible.
+   * In the future, if the
+   * [Composites](https://github.com/tc39/proposal-composites) Javascript
+   * proposal is implemented, then using composite values for nodes with no key
+   * function will work as simply as possible.
    */
-  key: (node: Node) => Key;
+  key?: (node: Node) => Key;
   /**
    * This option lets custom functions for managing the Cost values be specified.
    * This is not necessary to use if the Cost type is a number.
@@ -206,6 +206,7 @@ export function buildPath<Node, Cost = number, Key = unknown>(
 function dijkstraInternal<Node, Cost, Key>(
   options: DijkstraOptions<Node, Cost, Key>,
 ): [Map<Key, DijkstraEncounteredNodeEntry<Node, Cost, Key>>, Key | undefined] {
+  const key = options.key ?? ((node: Node) => node as unknown as Key);
   const costOptions = options.costOptions ??
     numberCostOptions as CostOptions<unknown> as CostOptions<Cost>;
 
@@ -214,14 +215,14 @@ function dijkstraInternal<Node, Cost, Key>(
   );
   toSee.push({
     cost: costOptions.zero,
-    nodeKey: options.key(options.start),
+    nodeKey: key(options.start),
   });
 
   const encounteredNodes = new Map<
     Key,
     DijkstraEncounteredNodeEntry<Node, Cost, Key>
   >();
-  encounteredNodes.set(options.key(options.start), {
+  encounteredNodes.set(key(options.start), {
     node: options.start,
     parentKey: undefined,
     cost: costOptions.zero,
@@ -252,7 +253,7 @@ function dijkstraInternal<Node, Cost, Key>(
         continue;
       }
 
-      const successorKey = options.key(successor);
+      const successorKey = key(successor);
       const encounteredNodeEntry = encounteredNodes.get(successorKey);
 
       // if we've never seen this node or encounteredNodeEntry.cost > newCost,
